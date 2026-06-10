@@ -49,7 +49,7 @@
   .doc-header {
     background: var(--navy);
     color: var(--gold-lt);
-    padding: 10px 40px;
+    padding: 8px 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -59,7 +59,36 @@
     text-transform: uppercase;
     position: sticky; top: 0; z-index: 100;
   }
-  .doc-header .brand { font-weight: 700; color: var(--white); }
+  .doc-header .brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+  .doc-header .brand .brand-name {
+    font-weight: 500;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 0.18em;
+  }
+  .doc-header .brand .brand-sub {
+    font-weight: 400;
+    font-size: 10px;
+    color: var(--gold-lt);
+    letter-spacing: 0.22em;
+  }
+  .doc-header .header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    font-size: 11px;
+    color: rgba(212,175,106,0.75);
+  }
+  .doc-header .header-right .header-stand {
+    font-weight: 600;
+    color: var(--gold-lt);
+    font-size: 12px;
+  }
 
   /* ── COVER ── */
   .cover {
@@ -129,9 +158,9 @@
     margin-top: auto;
     padding-top: 60px;
     display: flex;
-    gap: 48px;
+    gap: 40px;
     flex-wrap: wrap;
-    max-width: 60%;
+    max-width: 72%;
   }
   .cover-meta-item { font-size: 13px; }
   .cover-meta-item .label {
@@ -556,8 +585,14 @@
 
 <!-- TOP BAR -->
 <header class="doc-header no-print">
-  <span class="brand">Metzger – Real Estate Advisory</span>
-  <span>Managementbericht · Projekt Mozartstraße Kempten · Stand Juni 2026</span>
+  <span class="brand">
+    <span class="brand-name">Metzger</span>
+    <span class="brand-sub">Real Estate Advisory</span>
+  </span>
+  <div class="header-right">
+    <span class="header-stand">Stand Juni 2026</span>
+    <span>Managementbericht &middot; Projekt Mozartstra&szlig;e Kempten</span>
+  </div>
 </header>
 
 <!-- ════════════════════════════════════════
@@ -588,7 +623,9 @@
     </div>
     <div class="cover-meta-item">
       <div class="label">Adressat</div>
-      <div class="value">Herr Sven Keller · Geschäftsführer</div>
+      <div class="value">Herr Sven Keller</div>
+      <div style="font-family:'Syne',sans-serif;font-size:12px;letter-spacing:0.06em;color:rgba(255,255,255,0.7);margin-top:3px;">Geschäftsführer</div>
+      <div style="font-family:'Cormorant Garamond',Georgia,serif;font-size:14px;color:rgba(212,175,106,0.85);margin-top:2px;font-style:italic;">M. Haseitl Baugesellschaft mbH &amp; Co Betriebs KG</div>
     </div>
   </div>
 
@@ -1285,9 +1322,12 @@
 </main>
 
 <!-- FOOTER -->
-<footer class="page-footer">
-  <span class="footer-brand">Dipl.-Ing. (FH) Bernhard Metzger · Metzger – Real Estate Advisory</span>
-  <span>Vertraulich · Stand Juni 2026</span>
+<footer class="page-footer" style="flex-direction:column;align-items:flex-start;gap:4px;">
+  <div style="display:flex;justify-content:space-between;width:100%;">
+    <span class="footer-brand">Dipl.-Ing. (FH) Bernhard Metzger &middot; Metzger &ndash; Real Estate Advisory</span>
+    <span>Stand Juni 2026</span>
+  </div>
+  <span style="font-family:'Syne',sans-serif;font-size:11px;letter-spacing:0.1em;color:rgba(255,255,255,0.45);text-transform:uppercase;">Vertraulich &ndash; Nur f&uuml;r interne Projektbeteiligte</span>
 </footer>
 
 <!-- PRINT BUTTON -->
